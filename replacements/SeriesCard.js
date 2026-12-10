@@ -1,97 +1,94 @@
-aw = (i) => {
-  const {
+zY = (e) => {
+  let {
     series: t,
-    seriesDataItem: r,
-    kind: a = 'vertical',
-    eager: l = !1,
-    fill: c = !1,
-    testId: h = 'series-card',
-    label: d = t.title,
-    to: g,
-    onClick: y,
-    children: b
+    seriesDataItem: n,
+    kind: r = `vertical`,
+    fill: i = !1,
+    testId: a = `series-card`,
+    label: o = t.title,
+    to: s,
+    onClick: c,
+    children: l
   }
-    = i,
-    seriesDataItem = r,
+    = e,
+    seriesDataItem = n,
     [
-      S,
-      T
-    ] = O.useState(!1),
-    D = r?.locked,
-    N = m.jsx(
-      'span',
+      u,
+      d
+    ] = (0, K.useState) (!1),
+    f = n?.locked,
+    p = (0, Y.jsx) (
+      `span`,
       {
-        className: 'visually-hidden',
-        children: D ? `${ d } (premium)` : d
+        className: `visually-hidden`,
+        children: f ? `${ o } (premium)` : o
       }
     );
-  const card = m.jsxs(
-    'div',
+  const card = (0, Y.jsxs) (
+    `div`,
     {
-      className: Yn(t1.card, c && t1.fill),
-      'data-testid': h,
+      className: J(RY.card, i && RY.fill),
       'style': { 'position': 'relative' },
+      "data-testid": a,
       children: [
-        m.jsx(
-          sw,
+        (0, Y.jsx) (
+          LY,
           {
-            type: l ? 'standard' : 'lazy',
-            loading: l ? 'eager' : 'lazy',
             series: t,
-            kind: a,
-            alt: '',
-            className: t1.image,
-            onLoad: () => T(!1),
-            onError: () => T(!0)
+            kind: r,
+            alt: ``,
+            className: RY.image,
+            onLoad: () => d(!1),
+            onError: () => d(!0)
           }
         ),
         reactExports.createElement(SeriesDifficultyBadgeOverlay, { episodes: seriesDataItem.episodes }),
-        m.jsx(
-          'div',
+        (0, Y.jsx) (
+          `div`,
           {
-            className: Yn(t1.overlay, D && t1.overlayLocked),
-            children: D &&
-              !S &&
-              m.jsx(nn, {
-                className: t1.premiumIcon,
-                icon: 'thick-lock'
+            className: J(RY.overlay, f && RY.overlayLocked),
+            children: f &&
+              !u &&
+              (0, Y.jsx) (Q, {
+                className: RY.premiumIcon,
+                icon: `thick-lock`
               })
           }
         ),
-        S ? m.jsxs(
-          'div',
+        u ? (0, Y.jsxs) (
+          `div`,
           {
-            className: t1.title,
-            'aria-hidden': 'true',
+            className: RY.title,
+            "aria-hidden": `true`,
             children: [
-              D &&
-                m.jsx(nn, {
-                  className: t1.premiumIcon,
-                  icon: 'thick-lock'
+              f &&
+                (0, Y.jsx) (Q, {
+                  className: RY.premiumIcon,
+                  icon: `thick-lock`
                 }),
               t.title
             ]
           }
-        ) : b,
-        g === void 0 ? m.jsx(
-          'button',
+        ) : l,
+        s === void 0 ? (0, Y.jsx) (
+          `button`,
           {
-            type: 'button',
-            className: t1.action,
-            onClick: y,
-            children: N
+            type: `button`,
+            className: RY.action,
+            onClick: c,
+            children: p
           }
-        ) : m.jsx(To, {
-          to: g,
-          className: t1.action,
-          children: N
+        ) : (0, Y.jsx) (Gu, {
+          to: s,
+          className: RY.action,
+          children: p
         })
       ]
     }
   );
   // don't put the progress bar under the continue watching cards
   // because they include their own progress bar
-  return d.includes('Play')
+  return o.includes('Play')
     ? card
     : reactExports.createElement(
       SeriesProgressBar,

@@ -1,164 +1,164 @@
-ZHe = (i) => {
-  const {
+Ane = (e) => {
+  let {
     series: t,
-    seriesDataItems: r
+    seriesDataItems: n
   }
-    = i,
+    = e,
     {
-      language: a
+      language: r
     }
-      = Mr(),
+      = Hv(),
     [
-      l,
-      c
-    ] = O.useState(0),
-    h = O.useMemo(() => t.length, [
+      i,
+      a
+    ] = (0, K.useState) (0),
+    o = (0, K.useMemo) (() => t.length, [
       t.length
     ]),
-    d = O.useRef(null),
-    g = O.useRef(null);
-  return O.useEffect(
+    s = (0, K.useRef) (null),
+    c = (0, K.useRef) (null);
+  return (0, K.useEffect) (
     () => {
-      d.current?.querySelectorAll('.slick-slide').forEach(y => {
-        y.inert = y.dataset.index !== String(l)
+      s.current?.querySelectorAll(`.slick-slide`).forEach(e => {
+        e.inert = e.dataset.index !== String(i)
       })
     },
     [
-      l,
+      i,
       t
     ]
   ),
-      m.jsxs(
-        'section',
+      (0, Y.jsxs) (
+        `section`,
         {
-          className: 'ds-series-carousel',
-          ref: d,
-          'aria-roledescription': 'carousel',
-          'aria-label': 'Featured series',
+          className: `ds-series-carousel`,
+          ref: s,
+          "aria-roledescription": `carousel`,
+          "aria-label": `Featured series`,
           children: [
-            h > 1 &&
-              m.jsxs(
-                m.Fragment,
+            o > 1 &&
+              (0, Y.jsxs) (
+                Y.Fragment,
                 {
                   children: [
-                    m.jsx(
-                      Dn,
+                    (0, Y.jsx) (
+                      $,
                       {
                         iconOnly: !0,
-                        shape: 'circle',
-                        appearance: 'text',
-                        size: 'lg',
-                        className: 'ds-series-carousel__arrow ds-series-carousel__arrow--prev',
-                        'aria-label': 'Previous series',
-                        onClick: () => g.current?.slickPrev(),
-                        children: m.jsx(nn, {
-                          icon: 'thick-arrow-back'
+                        shape: `circle`,
+                        appearance: `text`,
+                        size: `lg`,
+                        className: `ds-series-carousel__arrow ds-series-carousel__arrow--prev`,
+                        "aria-label": `Previous series`,
+                        onClick: () => c.current?.slickPrev(),
+                        children: (0, Y.jsx) (Q, {
+                          icon: `thick-arrow-back`
                         })
                       }
                     ),
-                    m.jsx(
-                      Dn,
+                    (0, Y.jsx) (
+                      $,
                       {
                         iconOnly: !0,
-                        shape: 'circle',
-                        appearance: 'text',
-                        size: 'lg',
-                        className: 'ds-series-carousel__arrow ds-series-carousel__arrow--next',
-                        'aria-label': 'Next series',
-                        onClick: () => g.current?.slickNext(),
-                        children: m.jsx(nn, {
-                          icon: 'thick-arrow-next'
+                        shape: `circle`,
+                        appearance: `text`,
+                        size: `lg`,
+                        className: `ds-series-carousel__arrow ds-series-carousel__arrow--next`,
+                        "aria-label": `Next series`,
+                        onClick: () => c.current?.slickNext(),
+                        children: (0, Y.jsx) (Q, {
+                          icon: `thick-arrow-next`
                         })
                       }
                     )
                   ]
                 }
               ),
-            m.jsx(
-              'span',
+            (0, Y.jsx) (
+              `span`,
               {
-                role: 'status',
-                className: 'visually-hidden',
-                children: l < h ? `${ t[l].title }, ${ l + 1 } of ${ h }` : ''
+                role: `status`,
+                className: `visually-hidden`,
+                children: i < o ? `${ t[i].title }, ${ i + 1 } of ${ o }` : ``
               }
             ),
-            m.jsx(
-              KHe,
+            (0, Y.jsx) (
+              Ene.default,
               {
-                ref: g,
-                className: 'ds-series-carousel__carousel',
-                ...YHe,
-                beforeChange: (y, b) => {
-                  c(b)
+                ref: c,
+                className: `ds-series-carousel__carousel`,
+                ...Dne,
+                beforeChange: (e, t) => {
+                  a(t)
                 },
                 children: t.map(
-                  (y, b) => {
-                    const S = r[y._id],
-                      T = XHe(b, l, h);
-                    return m.jsxs(
-                      'div',
+                  (e, t) => {
+                    let a = n[e._id],
+                      s = kne(t, i, o);
+                    return (0, Y.jsxs) (
+                      `div`,
                       {
-                        className: 'ds-series-carousel__slide',
-                        role: 'group',
-                        'aria-roledescription': 'slide',
-                        'aria-label': `${ b + 1 } of ${ h }`,
+                        className: `ds-series-carousel__slide`,
+                        role: `group`,
+                        "aria-roledescription": `slide`,
+                        "aria-label": `${ t + 1 } of ${ o }`,
                         children: [
-                          m.jsx(
-                            sw,
+                          (0, Y.jsx) (
+                            LY,
                             {
-                              type: T ? 'standard' : 'lazy',
-                              series: y,
-                              kind: 'cover',
-                              alt: '',
-                              className: 'ds-series-carousel__cover',
-                              loading: T ? 'eager' : 'lazy'
+                              type: s ? `standard` : `lazy`,
+                              series: e,
+                              kind: `cover`,
+                              alt: ``,
+                              className: `ds-series-carousel__cover`,
+                              loading: s ? `eager` : `lazy`
                             }
                           ),
-                          m.jsx('div', {
-                            className: 'ds-series-carousel__overlay'
+                          (0, Y.jsx) (`div`, {
+                            className: `ds-series-carousel__overlay`
                           }),
-                          m.jsxs(
-                            'div',
+                          (0, Y.jsxs) (
+                            `div`,
                             {
-                              className: 'ds-series-carousel__caption',
+                              className: `ds-series-carousel__caption`,
                               children: [
-                                m.jsx(
-                                  'h2',
+                                (0, Y.jsx) (
+                                  `h2`,
                                   {
-                                    className: 'ds-series-carousel__title',
-                                    children: y.title
+                                    className: `ds-series-carousel__title`,
+                                    children: e.title
                                   }
                                 ),
-                                m.jsxs(
-                                  'div',
+                                (0, Y.jsxs) (
+                                  `div`,
                                   {
-                                    className: 'ds-series-carousel__information',
+                                    className: `ds-series-carousel__information`,
                                     children: [
-                                      m.jsx(RB, {
-                                        level: y.level
+                                      (0, Y.jsx) (HW, {
+                                        level: e.level
                                       }),
-                                      reactExports.createElement(SeriesDifficultyBadge, { episodes: S.episodes }),
-                                      m.jsxs(
-                                        'div',
+                                      reactExports.createElement(SeriesDifficultyBadge, { episodes: a.episodes }),
+                                      (0, Y.jsxs) (
+                                        `div`,
                                         {
-                                          className: 'ds-series-carousel__information-duration',
+                                          className: `ds-series-carousel__information-duration`,
                                           children: [
-                                            m.jsx(
-                                              nn,
+                                            (0, Y.jsx) (
+                                              Q,
                                               {
-                                                className: 'ds-series-carousel__information-duration-icon',
-                                                icon: 'thick-time'
+                                                className: `ds-series-carousel__information-duration-icon`,
+                                                icon: `thick-time`
                                               }
                                             ),
-                                            S &&
-                                              m.jsxs(
-                                                'p',
+                                            a &&
+                                              (0, Y.jsxs) (
+                                                `p`,
                                                 {
-                                                  className: 'ds-series-carousel__information-duration-label',
+                                                  className: `ds-series-carousel__information-duration-label`,
                                                   children: [
-                                                    S.episodes.length,
-                                                    ' Episode(s) • ',
-                                                    eA(S.duration)
+                                                    a.episodes.length,
+                                                    ` Episode(s) • `,
+                                                    Lp(a.duration)
                                                   ]
                                                 }
                                               )
@@ -168,48 +168,48 @@ ZHe = (i) => {
                                     ]
                                   }
                                 ),
-                                m.jsx(
-                                  'p',
+                                (0, Y.jsx) (
+                                  `p`,
                                   {
-                                    className: 'ds-series-carousel__description',
-                                    children: y.description
+                                    className: `ds-series-carousel__description`,
+                                    children: e.description
                                   }
                                 ),
-                                m.jsxs(
-                                  'div',
+                                (0, Y.jsxs) (
+                                  `div`,
                                   {
-                                    className: 'ds-series-carousel__buttons',
+                                    className: `ds-series-carousel__buttons`,
                                     children: [
-                                      m.jsx(
-                                        Dn,
+                                      (0, Y.jsx) (
+                                        $,
                                         {
-                                          to: yr({
-                                            path: Yu,
-                                            language: a,
+                                          to: Av({
+                                            path: Z0,
+                                            language: r,
                                             params: {
-                                              series: y._id
+                                              series: e._id
                                             }
                                           }),
-                                          size: 'lg',
-                                          startIcon: m.jsx(nn, {
-                                            icon: 'thick-play'
+                                          size: `lg`,
+                                          startIcon: (0, Y.jsx) (Q, {
+                                            icon: `thick-play`
                                           }),
-                                          children: 'Play'
+                                          children: `Play`
                                         }
                                       ),
-                                      m.jsx(
-                                        Dn,
+                                      (0, Y.jsx) (
+                                        $,
                                         {
-                                          to: yr({
-                                            path: Yv,
-                                            language: a,
+                                          to: Av({
+                                            path: $0,
+                                            language: r,
                                             params: {
-                                              id: y._id
+                                              id: e._id
                                             }
                                           }),
-                                          size: 'lg',
-                                          appearance: 'tonal',
-                                          children: 'More info'
+                                          size: `lg`,
+                                          appearance: `tonal`,
+                                          children: `More info`
                                         }
                                       )
                                     ]
@@ -220,7 +220,7 @@ ZHe = (i) => {
                           )
                         ]
                       },
-                      y._id
+                      e._id
                     )
                   }
                 )

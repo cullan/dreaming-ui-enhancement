@@ -1,47 +1,47 @@
-Aue = (i) => {
-  const {
+UW = (e) => {
+  let {
     video: t,
-    className: r,
-    showLevel: a = !0,
-    hideLevelLabel: l = !1,
-    premiumVariant: c = 'secondary',
-    hidePremiumLabel: h = !1,
-    adultSize: d = 'sm'
+    className: n,
+    showLevel: r = !0,
+    hideLevelLabel: i = !1,
+    premiumVariant: a = `secondary`,
+    hidePremiumLabel: o = !1,
+    adultSize: s = `sm`
   }
-    = i;
-  return m.jsxs(
-    'div',
+    = e;
+  return (0, Y.jsxs) (
+    `div`,
     {
-      className: r,
+      className: n,
       children: [
-        a &&
-          m.jsx(RB, {
+        r &&
+          (0, Y.jsx) (HW, {
             level: t.level,
-            hideLabel: l
+            hideLabel: i
           }),
         reactExports.createElement(VideoDifficultyBadge, { difficultyScore: t.difficultyScore }),
         t.private &&
-          m.jsx(
-            Zc,
+          (0, Y.jsx) (
+            HI,
             {
-              variant: c,
-              size: 'sm',
-              startIcon: 'thick-star',
-              'data-testid': 'video-premium-badge',
-              children: m.jsx(
-                'span',
+              variant: a,
+              size: `sm`,
+              startIcon: `thick-star`,
+              "data-testid": `video-premium-badge`,
+              children: (0, Y.jsx) (
+                `span`,
                 {
-                  className: h ? 'visually-hidden' : void 0,
-                  children: 'Premium'
+                  className: o ? `visually-hidden` : void 0,
+                  children: `Premium`
                 }
               )
             }
           ),
-        xse(t) &&
-          m.jsx(Zc, {
-            variant: 'error-alternative',
-            size: d,
-            children: '18+'
+        T2(t) &&
+          (0, Y.jsx) (HI, {
+            variant: `error-alternative`,
+            size: s,
+            children: `18+`
           })
       ]
     }

@@ -16,8 +16,9 @@ function SeriesProgressBar({ episodes, card }) {
     reactExports.createElement(
       'div',
       {
-        className: 'ds-series-continue-watching__episode-progress',
-        style: { 'margin-top': '5px', 'height': '10px' }
+        className: classNames.episodeProgress,
+        style: { 'margin-top': '5px', 'height': '10px' },
+        role: 'group',
       },
       episodes.map(
         (episode, i) => {
@@ -27,7 +28,7 @@ function SeriesProgressBar({ episodes, card }) {
             ProgressBarPiece,
             {
               tone: 'success',
-              className: 'ds-series-continue-watching__episode-bar',
+              className: classNames.episodeBar,
               value: progress,
               'aria-label': `Episode ${ i + 1 }`
             },

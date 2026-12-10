@@ -1,39 +1,39 @@
-m$e = (i, t, r) => {
-  return i.filter(
-    a => t[a._id]?.episodes.some(l => {
-      const c = r[l._id];
-      return c &&
-        c.watchPosition > P0(l) / 2
-    }) && !t[a._id]?.episodes.every(
+jY = (e, t, n) => {
+  return e.filter(
+    e => t[e._id]?.episodes.some(e => {
+      let t = n[e._id];
+      return t &&
+        t.watchPosition > O2(e) / 2
+    }) && !t[e._id]?.episodes.every(
       e => {
-        const b = r[e._id];
+        const b = n[e._id];
         return b && b.watched;
       }
     )
   ).map(
-    a => {
-      const l = t[a._id];
-      return l &&
+    e => {
+      let r = t[e._id];
+      return r &&
         (
-          l.lastWatched = void 0,
-            l.episodes.forEach(
-              c => {
-                const h = r[c._id];
-                if (h) {
-                  const d = h.lastWatched;
-                  (!l.lastWatched || d > l.lastWatched) &&
-                    (l.lastWatched = d)
+          r.lastWatched = void 0,
+            r.episodes.forEach(
+              e => {
+                let t = n[e._id];
+                if (t) {
+                  let e = t.lastWatched;
+                  (!r.lastWatched || e > r.lastWatched) &&
+                    (r.lastWatched = e)
                 }
               }
             )
         ),
-          a
+          e
     }
   ).sort(
-    (a, l) => {
-      const c = t[a._id]?.lastWatched?.getTime() ?? Number.MIN_SAFE_INTEGER,
-        h = t[l._id]?.lastWatched?.getTime() ?? Number.MIN_SAFE_INTEGER;
-      return c > h ? - 1 : c < h ? 1 : 0
+    (e, n) => {
+      let r = t[e._id]?.lastWatched?.getTime() ?? - (2**53 - 1),
+        i = t[n._id]?.lastWatched?.getTime() ?? - (2**53 - 1);
+      return r > i ? - 1 : + (r < i)
     }
-  ).slice(0, Math.min(i.length, f$e))
+  ).slice(0, Math.min(e.length, OY))
 }

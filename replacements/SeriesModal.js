@@ -1,262 +1,241 @@
-ow = (i) => {
-  const {
+HY = (e) => {
+  let {
     show: t,
-    series: r,
-    seriesDataItem: a,
-    closeCallback: l
+    series: n,
+    seriesDataItem: r,
+    closeCallback: i
   }
-    = i,
+    = e,
     {
-      getColor: c
+      getColor: a
     }
-      = E4(),
-    h = c({
+      = aw(),
+    o = a({
       light: 1,
       dark: 100
     }),
     {
-      language: d,
-      languageName: g
+      language: s,
+      languageName: c
     }
-      = Mr(),
+      = Hv(),
     {
-      walled: y
+      walled: l
     }
-      = mp(),
+      = fj(),
     {
-      withAccount: b
+      withAccount: u
     }
-      = Gx(),
-    S = pp(ud('sm'));
-  sB(t && S);
-  const T = Gi(),
-    D = oA({
-      language: d
+      = pj(),
+    d = w2(),
+    f = a2({
+      language: s
     }),
-    N = fd({
-      language: d
+    p = J2({
+      language: s
     }),
-    F = hse(),
-    B = pse({
-      language: d
+    m = $y(),
+    h = t2({
+      language: s
     }),
-    [
-      V,
-      H
-    ] = O.useState(!1),
-    [
-      Z,
-      re
-    ] = O.useState(!1),
-    U = O.useCallback(
-      Ne => {
-        F.mutate({
-          seriesId: Ne._id,
+    g = (0, K.useCallback) (
+      e => {
+        m.mutate({
+          seriesId: e._id,
           addedDate: new Date,
-          language: d
+          language: s
         }),
-          ri.next({
-            type: 'success',
-            content: 'Added to my list.'
+          Y_.next({
+            type: `success`,
+            content: `Added to my list.`
           })
       },
       [
-        F,
-        d
+        m,
+        s
       ]
     ),
-    G = O.useCallback(
-      Ne => {
-        B.mutate(Ne),
-          ri.next({
-            type: 'error',
-            content: 'Removed from my list.'
+    _ = (0, K.useCallback) (
+      e => {
+        h.mutate(e),
+          Y_.next({
+            type: `error`,
+            content: `Removed from my list.`
           })
       },
       [
-        B
+        h
       ]
-    );
-  O.useEffect(() => {
-    t ? H(!0) : (H(!1), re(!1))
-  }, [
-    t
-  ]),
-      O.useEffect(
-        () => {
-          if (Z) {
-            const Ne = setTimeout(() => l(), 200);
-            return () => clearTimeout(Ne)
-          }
-        },
-        [
-          Z,
-          l
-        ]
-      );
-  const A = D.data?.find(Ne => Ne.seriesId === r._id),
-    ne = !A,
-    fe = !!A;
-  let oe = 0,
-    X = 0;
-  const ce = a.episodes.slice();
-  let ue = 0;
-  ce.forEach(
-    Ne => {
-      if (oe += P0(Ne), !N.data) return;
-      const Se = N.data[Ne._id];
-      Se &&
-        (X += Se.watched ? P0(Ne) : Se.watchPosition)
+    ),
+    v = f.data?.find(e => e.seriesId === n._id),
+    y = !v,
+    b = !!v,
+    x = 0,
+    S = 0,
+    C = r.episodes.slice(),
+    w = 0;
+  C.forEach(
+    e => {
+      if (x += O2(e), !p.data) return;
+      let t = p.data[e._id];
+      t &&
+        (S += t.watched ? O2(e) : t.watchPosition)
     }
   );
-  const me = ce.length;
-  r.numberOfEpisodes > me &&
-    (ue = r.numberOfEpisodes - me);
-  const he = Ux(100, X / oe * 100, !0),
-    _e = m.jsxs(
-      m.Fragment,
+  let T = C.length;
+  n.numberOfEpisodes > T &&
+    (w = n.numberOfEpisodes - T);
+  let E = mg(100, S / x * 100, !0),
+    D = (0, Y.jsxs) (
+      Y.Fragment,
       {
         children: [
-          m.jsx(
-            sw,
+          (0, Y.jsx) (
+            LY,
             {
-              type: 'lazy',
-              series: r,
-              kind: 'cover',
-              alt: r.title,
-              className: 'ds-series-modal__cover'
+              type: `lazy`,
+              series: n,
+              kind: `cover`,
+              alt: n.title,
+              className: `ds-series-modal__cover`
             }
           ),
-          m.jsx('div', {
-            className: 'ds-series-modal__overlay'
+          (0, Y.jsx) (`div`, {
+            className: `ds-series-modal__overlay`
           }),
-          m.jsxs(
-            'div',
+          (0, Y.jsxs) (
+            `div`,
             {
-              className: 'ds-series-modal__caption',
+              className: `ds-series-modal__caption`,
               children: [
-                m.jsx(
-                  Qs,
+                (0, Y.jsx) (
+                  IO,
                   {
-                    as: 'h1',
-                    className: 'ds-series-modal__title',
-                    children: r.title
+                    as: `h1`,
+                    className: `ds-series-modal__title`,
+                    children: n.title
                   }
                 ),
-                m.jsxs(
-                  'div',
+                (0, Y.jsxs) (
+                  `div`,
                   {
-                    className: 'ds-series-modal__information',
+                    className: `ds-series-modal__information`,
                     children: [
-                      m.jsx(RB, {
-                        level: r.level
+                      (0, Y.jsx) (HW, {
+                        level: n.level
                       }),
-                      reactExports.createElement(SeriesDifficultyBadge, { episodes: a.episodes }),
-                      m.jsx(
-                        nn,
+                      reactExports.createElement(SeriesDifficultyBadge, { episodes: r.episodes }),
+                      (0, Y.jsx) (
+                        Q,
                         {
-                          className: 'ds-series-modal__information-icon',
-                          icon: 'thick-time'
+                          className: `ds-series-modal__information-icon`,
+                          icon: `thick-time`
                         }
                       ),
-                      m.jsxs(
-                        'p',
+                      (0, Y.jsxs) (
+                        `p`,
                         {
-                          className: 'ds-series-modal__information-label',
+                          className: `ds-series-modal__information-label`,
                           children: [
-                            ce.length,
-                            ' Episode(s) • ',
-                            eA(a.duration)
+                            C.length,
+                            ` Episode(s) • `,
+                            Lp(r.duration)
                           ]
                         }
                       )
                     ]
                   }
                 ),
-                m.jsxs(
-                  'div',
+                (0, Y.jsxs) (
+                  `div`,
                   {
-                    className: 'ds-series-modal__doughnut',
+                    className: `ds-series-modal__doughnut`,
                     children: [
-                      m.jsxs(
-                        'p',
+                      (0, Y.jsxs) (
+                        `p`,
                         {
-                          className: 'ds-series-modal__doughnut-progress',
+                          className: `ds-series-modal__doughnut-progress`,
                           children: [
-                            he,
-                            '%',
-                            m.jsx(
-                              'small',
+                            E,
+                            `%`,
+                            (0, Y.jsx) (
+                              `small`,
                               {
-                                className: 'ds-series-modal__doughnut-label',
-                                children: 'watched'
+                                className: `ds-series-modal__doughnut-label`,
+                                children: `watched`
                               }
                             )
                           ]
                         }
                       ),
-                      m.jsx(PL, {
-                        progress: he,
-                        backgroundColor: _F(h, 0.2),
-                        progressColor: h
+                      (0, Y.jsx) (hL, {
+                        progress: E,
+                        backgroundColor: tw(o, 0.2),
+                        progressColor: o
                       })
                     ]
                   }
                 ),
-                m.jsxs(
-                  'div',
+                (0, Y.jsxs) (
+                  `div`,
                   {
-                    className: 'ds-series-modal__buttons',
+                    className: `ds-series-modal__buttons`,
                     children: [
-                      m.jsx(
-                        Dn,
+                      (0, Y.jsx) (
+                        $,
                         {
-                          to: yr({
-                            path: Yu,
-                            language: d,
+                          to: Av({
+                            path: Z0,
+                            language: s,
                             params: {
-                              series: r._id
+                              series: n._id
                             }
                           }),
-                          size: 'lg',
-                          startIcon: m.jsx(nn, {
-                            icon: 'thick-play'
+                          size: `lg`,
+                          startIcon: (0, Y.jsx) (Q, {
+                            icon: `thick-play`
                           }),
-                          children: 'Play'
+                          children: `Play`
                         }
                       ),
-                      ne &&
-                        m.jsx(
-                          Dn,
+                      y &&
+                        (0, Y.jsx) (
+                          $,
                           {
-                            size: 'lg',
-                            variant: 'neutral',
-                            appearance: 'outline',
-                            startIcon: m.jsx(nn, {
-                              icon: 'thick-add-playlist',
-                              style: {
-                                color: T_e
+                            size: `lg`,
+                            variant: `neutral`,
+                            appearance: `outline`,
+                            startIcon: (0, Y.jsx) (
+                              Q,
+                              {
+                                icon: `thick-add-playlist`,
+                                style: {
+                                  color: `var(--color-success)`
+                                }
                               }
-                            }),
-                            onClick: b(() => U(r), 'Create a free account to add series to your list.'),
-                            children: 'Add to my list'
+                            ),
+                            onClick: u(() => g(n), `Create a free account to add series to your list.`),
+                            children: `Add to my list`
                           }
                         ),
-                      fe &&
-                        m.jsx(
-                          Dn,
+                      b &&
+                        (0, Y.jsx) (
+                          $,
                           {
-                            size: 'lg',
-                            variant: 'neutral',
-                            appearance: 'outline',
-                            startIcon: m.jsx(nn, {
-                              icon: 'thick-remove-playlist',
-                              style: {
-                                color: S_e
+                            size: `lg`,
+                            variant: `neutral`,
+                            appearance: `outline`,
+                            startIcon: (0, Y.jsx) (
+                              Q,
+                              {
+                                icon: `thick-remove-playlist`,
+                                style: {
+                                  color: `var(--color-error)`
+                                }
                               }
-                            }),
-                            onClick: () => G(A),
-                            children: 'Remove from my list'
+                            ),
+                            onClick: () => _(v),
+                            children: `Remove from my list`
                           }
                         )
                     ]
@@ -268,99 +247,99 @@ ow = (i) => {
         ]
       }
     ),
-    W = m.jsxs(
-      m.Fragment,
+    O = (0, Y.jsxs) (
+      Y.Fragment,
       {
         children: [
-          m.jsxs(
-            'div',
+          (0, Y.jsxs) (
+            `div`,
             {
-              className: 'ds-series-modal__progress',
+              className: `ds-series-modal__progress`,
               children: [
-                m.jsxs(
-                  'p',
+                (0, Y.jsxs) (
+                  `p`,
                   {
-                    className: 'ds-series-modal__progress-label',
+                    className: `ds-series-modal__progress-label`,
                     children: [
-                      he,
-                      '% watched'
+                      E,
+                      `% watched`
                     ]
                   }
                 ),
-                m.jsx(
-                  Jv,
+                (0, Y.jsx) (
+                  rj,
                   {
-                    className: 'ds-series-modal__progress-bar',
-                    value: he,
-                    'aria-hidden': !0
+                    className: `ds-series-modal__progress-bar`,
+                    value: E,
+                    "aria-hidden": !0
                   }
                 )
               ]
             }
           ),
-          m.jsx(
-            'p',
+          (0, Y.jsx) (
+            `p`,
             {
-              className: 'ds-series-modal__description',
-              children: r.description
+              className: `ds-series-modal__description`,
+              children: n.description
             }
           ),
-          m.jsxs(
-            'div',
+          (0, Y.jsxs) (
+            `div`,
             {
-              className: 'ds-series-modal__grid',
+              className: `ds-series-modal__grid`,
               children: [
-                ce.map(
-                  Ne => !T.data ||
-                    !N.data ||
-                    !D.data ? m.jsx('div', {
-                  }, Ne._id) : m.jsx(
-                    'div',
+                C.map(
+                  e => !d.data ||
+                    !p.data ||
+                    !f.data ? (0, Y.jsx) (`div`, {
+                  }, e._id) : (0, Y.jsx) (
+                    `div`,
                     {
-                      className: 'ds-series-modal__video',
-                      children: m.jsx(
-                        rw,
+                      className: `ds-series-modal__video`,
+                      children: (0, Y.jsx) (
+                        vG,
                         {
-                          video: Ne,
-                          userState: T.data,
-                          watchedVideos: N.data,
-                          playlistItems: D.data,
-                          variant: 'episode',
+                          video: e,
+                          userState: d.data,
+                          watchedVideos: p.data,
+                          playlistItems: f.data,
+                          variant: `episode`,
                           showDifficulty: !1,
-                          title: m.jsxs(m.Fragment, {
+                          title: (0, Y.jsxs) (Y.Fragment, {
                             children: [
-                              'E',
-                              Ne.episodeNumber,
-                              ': ',
-                              Ne.title
+                              `E`,
+                              e.episodeNumber,
+                              `: `,
+                              e.title
                             ]
                           }),
-                          description: Ne.description ?? '',
+                          description: e.description ?? ``,
                           showLevelBadge: !1,
-                          to: sg(Ne, {
-                            walled: y,
-                            language: Ne.language ?? aa,
+                          to: D2(e, {
+                            walled: l,
+                            language: e.language ?? `es`,
                             params: {
-                              series: r._id
+                              series: n._id
                             }
                           })
                         }
                       )
                     },
-                    Ne._id
+                    e._id
                   )
                 ),
-                as.times(ue).map(
-                  Ne => m.jsx(
-                    'div',
+                eg(w).map(
+                  e => (0, Y.jsx) (
+                    `div`,
                     {
-                      className: 'ds-series-modal__video',
-                      children: m.jsx(A$e, {
-                        episodeNumber: Ne + 1 + ce.length,
-                        series: r
+                      className: `ds-series-modal__video`,
+                      children: (0, Y.jsx) (VY, {
+                        episodeNumber: e + 1 + C.length,
+                        series: n
                       })
                     },
-                    Ne
+                    e
                   )
                 )
               ]
@@ -369,94 +348,41 @@ ow = (i) => {
         ]
       }
     );
-  return m.jsxs(
-    m.Fragment,
+  return (0, Y.jsxs) (
+    Y.Fragment,
     {
       children: [
         t &&
-          m.jsx(
-            Zu,
+          (0, Y.jsx) (
+            gj,
             {
-              title: r.title,
-              description: r.description,
-              ogUrl: `https://app.dreaming.com/${ g.toLowerCase() }/series?id=${ r._id }`,
-              ogTitle: r.title,
-              ogDescription: r.description,
-              ogImage: Zue(r._id, 'horizontal'),
-              ogSiteName: 'Dreaming: Language Learning',
-              ogType: 'website',
-              canonical: `https://app.dreaming.com/${ g.toLowerCase() }/series?id=${ r._id }`
+              title: n.title,
+              description: n.description,
+              ogImage: FY(n._id, `horizontal`),
+              canonical: `https://app.dreaming.com/${ c.toLowerCase() }/series?id=${ n._id }`
             }
           ),
-        m.jsxs(
-          fa,
+        (0, Y.jsxs) (
+          BO,
           {
-            open: t &&
-              !S,
-            onClose: l,
-            size: 'xl',
+            open: t,
+            onClose: i,
+            size: `xl`,
             closeOnColor: !0,
-            className: 'ds-series-modal',
-            'data-testid': 'series-modal',
+            className: `ds-series-modal`,
+            "data-testid": `series-modal`,
             children: [
-              m.jsx('div', {
-                className: 'ds-series-modal__hero',
-                children: _e
+              (0, Y.jsx) (`div`, {
+                className: `ds-series-modal__hero`,
+                children: D
               }),
-              m.jsx(ha, {
-                className: 'ds-series-modal__modal-body',
-                children: W
+              (0, Y.jsx) (LO, {
+                className: `ds-series-modal__modal-body`,
+                children: O
               })
             ]
           }
-        ),
-        t &&
-          S &&
-          m.jsxs(
-            'div',
-            {
-              className: `ds-series-modal ds-series-modal--mobile ds-animation
-            
-                ${ V ? ' ds-fade-in-right' : '' }
-            
-                ${ Z ? ' ds-fade-out-right' : '' }
-          
-                `,
-              role: 'dialog',
-              'data-testid': 'series-modal',
-              children: [
-                m.jsxs(
-                  'div',
-                  {
-                    className: 'ds-series-modal__header',
-                    children: [
-                      _e,
-                      m.jsx(
-                        Dn,
-                        {
-                          iconOnly: !0,
-                          'aria-label': 'Close modal',
-                          variant: 'neutral',
-                          appearance: 'tonal',
-                          shape: 'circle',
-                          size: 'xs',
-                          className: 'ds-series-modal__close-button',
-                          onClick: () => re(!0),
-                          children: m.jsx(nn, {
-                            icon: 'line-close'
-                          })
-                        }
-                      )
-                    ]
-                  }
-                ),
-                m.jsx('div', {
-                  className: 'ds-series-modal__body',
-                  children: W
-                })
-              ]
-            }
-          )
+        )
       ]
     }
   )

@@ -1,4 +1,4 @@
-import { VideoDifficultyBadge, reactExports } from './index-U04H6ScC.js';
+import { VideoDifficultyBadge, reactExports } from './index-B8WyZzJS.js';
 
 cn = (i) => {
   const {

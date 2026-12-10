@@ -1,153 +1,154 @@
-Ble = (i) => {
-  const {
+mL = (e) => {
+  let {
     video: t,
-    watchedVideos: r,
-    isPointerInside: l = !1,
-    isHovered: c = !1
+    watchedVideos: n,
+    // showDifficulty: r,
+    isPointerInside: i = !1,
+    isHovered: a = !1
   }
-    = i,
-    a = false, // showDifficulty
-    h = Xs(),
-    d = O.useRef(null),
+    = e,
+    r = false,
+    o = bf(),
+    s = (0, K.useRef) (null),
     {
-      walled: g
+      walled: c
     }
-      = mp(),
+      = fj(),
     [
-      y,
-      b
-    ] = O.useState(!1),
+      l,
+      u
+    ] = (0, K.useState) (!1),
     [
-      S,
-      T
-    ] = O.useState(!1),
+      d,
+      f
+    ] = (0, K.useState) (!1),
     [
-      D,
-      N
-    ] = O.useState(!1),
+      p,
+      m
+    ] = (0, K.useState) (!1),
     {
-      data: F
+      data: h
     }
-      = aLe({
+      = pL({
         videoId: t._id,
-        enabled: l
+        enabled: i
     });
-  O.useEffect(() => {
-    c ||
-      N(!1)
+  (0, K.useEffect) (() => {
+    a ||
+      m(!1)
   }, [
-    c
+    a
   ]),
-      O.useEffect(() => {
-        T(!1),
-        N(!1),
-        d.current = null
+      (0, K.useEffect) (() => {
+        f(!1),
+        m(!1),
+        s.current = null
       }, [
         t._id
       ]),
-      O.useEffect(() => {
-        T(!1),
-        N(!1)
+      (0, K.useEffect) (() => {
+        f(!1),
+        m(!1)
       }, [
-        F
+        h
       ]);
-  const B = bF(t._id),
-    V = r[t._id],
-    H = Ux(P0(t), V?.watchPosition);
-  return m.jsxs(
-    'div',
+  let g = A2(t._id),
+    _ = n[t._id],
+    v = mg(O2(t), _?.watchPosition);
+  return (0, Y.jsxs) (
+    `div`,
     {
-      className: 'ds-video-thumbnail ds-animation ds-fade-in',
+      className: `ds-video-thumbnail ds-animation ds-fade-in`,
       children: [
-        m.jsx(
-          Fle,
+        (0, Y.jsx) (
+          lL,
           {
-            type: 'standard',
-            src: B,
-            alt: '',
-            className: 'ds-video-thumbnail__image'
+            type: `standard`,
+            src: g,
+            alt: ``,
+            className: `ds-video-thumbnail__image`
           }
         ),
-        c &&
-          F &&
-          !S &&
-          m.jsx(
-            'img',
+        a &&
+          h &&
+          !d &&
+          (0, Y.jsx) (
+            `img`,
             {
-              src: F,
-              alt: '',
-              'data-testid': 'video-preview',
-              'data-loaded': D,
-              className: 'ds-video-thumbnail__preview',
-              onLoad: () => N(!0),
+              src: h,
+              alt: ``,
+              "data-testid": `video-preview`,
+              "data-loaded": p,
+              className: `ds-video-thumbnail__preview`,
+              onLoad: () => m(!0),
               onError: () => {
-                T(!0),
-                  F &&
-                    t._id !== d.current &&
-                    (d.current = t._id, h.invalidateQueries(zie({
+                f(!0),
+                  h &&
+                    t._id !== s.current &&
+                    (s.current = t._id, o.invalidateQueries(S0({
                       videoId: t._id
                     })))
               }
             }
           ),
         !t.hasAccess &&
-          !g &&
-          !D &&
-          m.jsx(
-            'div',
+          !c &&
+          !p &&
+          (0, Y.jsx) (
+            `div`,
             {
-              className: 'ds-video-thumbnail__premium-overlay',
-              'data-testid': 'video-premium-lock',
-              children: m.jsx(
-                nn,
+              className: `ds-video-thumbnail__premium-overlay`,
+              "data-testid": `video-premium-lock`,
+              children: (0, Y.jsx) (
+                Q,
                 {
-                  className: 'ds-video-thumbnail__premium-icon',
-                  icon: 'thick-lock'
+                  className: `ds-video-thumbnail__premium-icon`,
+                  icon: `thick-lock`
                 }
               )
             }
           ),
-        a &&
-          m.jsx(
-            Zc,
+        r &&
+          (0, Y.jsx) (
+            HI,
             {
-              variant: 'overlay',
-              size: 'xs',
-              className: 'ds-video-thumbnail__badge ds-video-thumbnail__badge--vocab-range',
-              onMouseEnter: () => b(!0),
-              onMouseLeave: () => b(!1),
-              children: PR(t.difficultyScore)
+              variant: `overlay`,
+              size: `xs`,
+              className: `ds-video-thumbnail__badge ds-video-thumbnail__badge--vocab-range`,
+              onMouseEnter: () => u(!0),
+              onMouseLeave: () => u(!1),
+              children: gg(t.difficultyScore)
             }
           ),
-        m.jsx(
-          'div',
+        (0, Y.jsx) (
+          `div`,
           {
             className: `ds-video-thumbnail__vocab-tooltip
             
-                ${ y ? ' ds-video-thumbnail__vocab-tooltip--visible' : '' }
+                ${ l ? ` ds-video-thumbnail__vocab-tooltip--visible` : `` }
           
                 `,
-            children: 'Relative difficulty score from 0 to 100.'
+            children: `Relative difficulty score from 0 to 100.`
           }
         ),
-        H > 0 &&
-          m.jsx(
-            Jv,
+        v > 0 &&
+          (0, Y.jsx) (
+            rj,
             {
-              className: 'ds-video-thumbnail__progress-bar',
-              value: H,
-              'aria-label': 'Watch progress'
+              className: `ds-video-thumbnail__progress-bar`,
+              value: v,
+              "aria-label": `Watch progress`
             }
           ),
         t.duration > 0 &&
-          m.jsx(
-            Zc,
+          (0, Y.jsx) (
+            HI,
             {
-              variant: 'overlay',
-              size: 'xs',
-              className: 'ds-video-thumbnail__badge ds-video-thumbnail__badge--watched-duration',
-              startIcon: V?.watched ? 'thick-checked' : void 0,
-              children: `${ V?.watched ? 'Watched | ' : '' }${ GS(P0(t)) }`
+              variant: `overlay`,
+              size: `xs`,
+              className: `ds-video-thumbnail__badge ds-video-thumbnail__badge--watched-duration`,
+              startIcon: _?.watched ? `thick-checked` : void 0,
+              children: `${ _?.watched ? `Watched | ` : `` }${ zp(O2(t)) }`
             }
           )
       ]

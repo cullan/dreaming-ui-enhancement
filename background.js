@@ -63,12 +63,12 @@ function makeListener(replacementFileNames) {
 
 browser.webRequest.onBeforeRequest.addListener(
   makeListener(indexReplacementFileNames),
-  {urls: ["https://app.dreaming.com/assets/index-U04H6ScC.js"], types: ["script"]},
+  {urls: ["https://app.dreaming.com/assets/index-B8WyZzJS.js"], types: ["script"]},
   ["blocking"]
 );
 
 browser.webRequest.onBeforeRequest.addListener(
   makeListener(watchPageReplacementFileNames),
-  {urls: ["https://app.dreaming.com/assets/WatchPage-C9On_Wzx.js"], types: ["script"]},
+  {urls: ["https://app.dreaming.com/assets/WatchPage-vhb2Aqcj.js"], types: ["script"]},
   ["blocking"]
 );
