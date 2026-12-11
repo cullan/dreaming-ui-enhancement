@@ -1,429 +1,447 @@
 import { VideoDifficultyBadge, reactExports } from './index-B8WyZzJS.js';
 
-cn = (i) => {
-  const {
-    language: e,
-    video: t,
-    isFetchedVideo: a,
-    offlineVideo: n,
-    videoA: d,
-    videoB: p,
-    feedbackPrompt: v,
+Dn = (e) => {
+  let {
+    language: t,
+    video: n,
+    isFetchedVideo: r,
+    offlineVideo: i,
+    videoA: a,
+    videoB: s,
+    feedbackPrompt: c,
     autoplaySeconds: l,
-    autoplayCancelled: r,
-    series: f,
-    nextVideos: u,
-    displayType: y,
-    source: b,
-    showPlayer: m,
-    requiresAccountToWatch: S,
-    showPlayNext: E,
-    showOverlay: P,
-    showComments: k,
-    showPremiumMessage: j,
-    showBackgroundMessage: I,
-    showPlaylist: g,
-    onNextVideo: N,
-    onShowPlayer: F,
-    onShowOverlay: R,
-    onCancelPlayNext: U,
-    onShowComments: Q,
-    onShowPremiumMessage: Y,
-    onShowBackgroundMessage: B,
-    onShowLoginModal: w,
-    onMarkVideoAsWatched: O,
-    onMarkVideoAsUnwatched: W
+    autoplayCancelled: u,
+    series: d,
+    displayType: p,
+    source: g,
+    showPlayer: y,
+    requiresAccountToWatch: b,
+    showPlayNext: x,
+    showOverlay: S,
+    showComments: C,
+    showPremiumMessage: w,
+    showBackgroundMessage: T,
+    showPlaylist: D,
+    onNextVideo: O,
+    onShowPlayer: k,
+    onShowOverlay: A,
+    onCancelPlayNext: te,
+    onShowComments: j,
+    onShowPremiumMessage: M,
+    onShowBackgroundMessage: re,
+    onShowLoginModal: ie,
+    onMarkVideoAsWatched: ae,
+    onMarkVideoAsUnwatched: P
   }
-  = i,
+  = e,
   {
-    registerWatchSlot: K,
-    registerActivePlayer: Z,
-    handlePlayerEvent: A,
-    play: M,
-    cast: he
+    registerWatchSlot: ue,
+    registerActivePlayer: de,
+    handlePlayerEvent: fe,
+    play: pe,
+    cast: me
   }
-  = Ea(),
-  h = o.useCallback(x => Z(x), [
-    Z
+  = Ke(),
+  ge = (0, q.useCallback) (e => de(e), [
+    de
   ]),
-  pe = o.useCallback(x => K(x), [
-    K
+  _e = (0, q.useCallback) (e => ue(e), [
+    ue
   ]),
-  ae = zt(),
-  ne = ka(),
+  ve = Ct(),
+  F = m(),
   {
-    browseState: J
+    browseState: I
   }
-  = o.useContext(oi),
-  me = Kt(),
-  ge = ua(),
+  = (0, q.useContext) (E),
+  ye = le(),
+  be = h(),
   {
-    user: _e,
-    dispatch: X
+    user: L,
+    dispatch: xe
   }
-  = ht(),
-  je = Xt(),
-  qe = Pa({
-    language: e
+  = ne(),
+  Se = v(),
+  we = oe({
+    language: t
   }),
-  Ie = pt({
-    language: e
+  Te = ee({
+    language: t
   }),
-  Ge = Jt({
-    language: e
+  Ee = o({
+    language: t
   }),
-  be = $t({
-    language: e
+  Oe = De({
+    language: t
   }),
   [
-    Ae,
-    re
-  ] = o.useState(),
+    ke,
+    Ae
+  ] = (0, q.useState) (),
   [
-    Te,
-    we
-  ] = o.useState(!1),
-  gt = o.useMemo(
+    je,
+    B
+  ] = (0, q.useState) (!1),
+  Me = (0, q.useMemo) (
     () => {
-      if (!(!a || !t || !f) && t.seriesId && y !== 'series') return f.find(x => x._id === t.seriesId)
+      if (r && n && d && n.seriesId && p !== `series`) return d.find(e => e._id === n.seriesId)
     },
     [
-      a,
-      t,
-      f,
-      y
+      r,
+      n,
+      d,
+      p
     ]
   ),
-  De = !t ||
-  t.aspectRatio === '2:1' ? '2 / 1' : '16 / 9',
-  He = o.useMemo(() => t?._id && Zt(t._id), [
-    t?._id
+  Ne = z(R(`sm`)) &&
+  !!new URLSearchParams(F.search).get(`comments`) &&
+  !!n,
+  Pe = !n ||
+  n.aspectRatio === `2:1` ? `2 / 1` : `16 / 9`,
+  Fe = (0, q.useMemo) (() => n?._id && he(n._id), [
+    n?._id
   ]);
-  o.useEffect(
+  (0, q.useEffect) (
     () => {
-      if (!new URLSearchParams(window.location.search).get('comments')) return;
-      const ve = new URLSearchParams(window.location.search),
-      Oe = new URLSearchParams(window.location.search);
-      Oe.delete('comments'),
-      ae({
+      if (
+        !new URLSearchParams(window.location.search).get(`comments`) ||
+        !window.matchMedia(R(`sm`)).matches
+      ) return;
+      let e = new URLSearchParams(window.location.search),
+      t = new URLSearchParams(window.location.search);
+      t.delete(`comments`),
+      ve({
         pathname: window.location.pathname,
-        search: Oe.toString()
+        search: t.toString()
       }, {
         replace: !0
       }),
-      ae({
+      ve({
         pathname: window.location.pathname,
-        search: ve.toString()
+        search: e.toString()
       })
     },
     []
   ),
-  o.useEffect(
+  (0, q.useEffect) (
     () => {
-      const x = new URLSearchParams(ne.search).get('comments');
-      !t ||
-      !x ||
-      ni.next({
-        show: !0,
-        identifier: t._id,
-        videoLanguage: t.language
-      })
+      let e = new URLSearchParams(F.search);
+      e.get(`comments`) &&
+      (
+        window.matchMedia(R(`sm`)).matches ||
+        (
+          e.delete(`comments`),
+          ve({
+            pathname: F.pathname,
+            search: e.toString(),
+            hash: F.hash
+          }, {
+            replace: !0,
+            state: F.state
+          })
+        )
+      )
     },
     [
-      ne,
-      t
+      F,
+      ve
     ]
   ),
-  o.useEffect(
+  (0, q.useEffect) (
     () => {
-      const x = window.matchMedia(ri('lg'));
-      function ve() {
-        Q(!1),
-        re(void 0)
+      let e = window.matchMedia($e(`lg`));
+      function t() {
+        j(!1),
+        Ae(void 0)
       }
-      return x.addEventListener('change', ve),
-      () => x.removeEventListener('change', ve)
+      return e.addEventListener(`change`, t),
+      () => e.removeEventListener(`change`, t)
     },
     [
-      Q,
-      re
+      j,
+      Ae
     ]
   );
-  const de = t ? `${ window.location.origin }${ te({
+  let Ie = n ? `${ window.location.origin }${ W({
     path: Ce,
-    language: e,
+    language: t,
     params: {
-      id: t._id
+      id: n._id
     }
-  }) }` : '',
-  Re = async() => {
-    if (_i && typeof navigator.share == 'function') try {
+  }) }` : ``,
+  Le = async() => {
+    if (f && typeof navigator.share == `function`) try {
       await navigator.share({
-        title: t?.title,
-        url: de
+        title: n?.title,
+        url: Ie
       })
     } catch {
-    } else we(!0)
+    } else B(!0)
   };
-  return s.jsxs(
-    s.Fragment,
+  return (0, J.jsxs) (
+    J.Fragment,
     {
       children: [
-        s.jsxs(
-          'div',
+        (0, J.jsxs) (
+          `div`,
           {
             className: `ds-video-section
           
-            ${ g ? 'ds-video-section--collapse' : '' }
+            ${ D ? `ds-video-section--collapse` : `` }
         
             `,
-            'data-testid': 'video-section',
+            "data-testid": `video-section`,
             children: [
-              s.jsx(
-                Yt,
+              (0, J.jsx) (
+                bt,
                 {
-                  className: 'ds-video-section__card-video',
-                  children: s.jsxs(
-                    Bt,
+                  className: `ds-video-section__card-video`,
+                  children: (0, J.jsxs) (
+                    se,
                     {
-                      className: 'ds-video-section__card-video-content',
+                      className: `ds-video-section__card-video-content`,
                       children: [
-                        s.jsx(
-                          'div',
+                        (0, J.jsx) (
+                          `div`,
                           {
-                            className: 'ds-video-section__embed',
-                            children: s.jsxs(
-                              'div',
+                            className: `ds-video-section__embed`,
+                            children: (0, J.jsxs) (
+                              `div`,
                               {
-                                className: 'ds-video-section__player',
-                                'data-fullscreen-target': !0,
+                                className: `ds-video-section__player`,
+                                role: `group`,
+                                "aria-label": `Video player`,
+                                "data-fullscreen-target": !0,
                                 style: {
-                                  aspectRatio: De
+                                  aspectRatio: Pe
                                 },
                                 children: [
-                                  n &&
-                                  ge &&
-                                  s.jsxs(
-                                    'div',
+                                  i &&
+                                  be &&
+                                  (0, J.jsxs) (
+                                    `div`,
                                     {
-                                      className: 'ds-video-section__offline',
+                                      className: `ds-video-section__offline`,
                                       children: [
-                                        s.jsx(
-                                          'p',
+                                        (0, J.jsx) (
+                                          `p`,
                                           {
-                                            className: 'ds-video-section__offline-title',
-                                            children: 'Offline mode'
+                                            className: `ds-video-section__offline-title`,
+                                            children: `Offline mode`
                                           }
                                         ),
-                                        Ge ? s.jsxs(
-                                          'p',
+                                        Ee ? (0, J.jsxs) (
+                                          `p`,
                                           {
-                                            className: 'ds-video-section__offline-label',
+                                            className: `ds-video-section__offline-label`,
                                             children: [
-                                              'It seems you\'re trying to watch a video that hasn\'t been downloaded. Download your favorite videos and you can enjoy them offline in the',
-                                              ' ',
-                                              s.jsx(z, {
-                                                appearance: 'link',
-                                                to: di,
-                                                children: 'Library > Downloads'
-                                              }),
-                                              ' ',
-                                              'section of our website.'
+                                              `It seems you're trying to watch a video that hasn't been downloaded. Download your favorite videos and you can enjoy them offline in the`,
+                                              ` `,
+                                              (0, J.jsx) (
+                                                G,
+                                                {
+                                                  appearance: `link`,
+                                                  to: `/library/downloads`,
+                                                  children: `Library > Downloads`
+                                                }
+                                              ),
+                                              ` `,
+                                              `section of our website.`
                                             ]
                                           }
-                                        ) : s.jsxs(
-                                          'p',
+                                        ) : (0, J.jsxs) (
+                                          `p`,
                                           {
-                                            className: 'ds-video-section__offline-label',
+                                            className: `ds-video-section__offline-label`,
                                             children: [
-                                              'Offline downloads are available with a Premium plan.',
-                                              s.jsx('br', {
+                                              `Offline downloads are available with a Premium plan.`,
+                                              (0, J.jsx) (`br`, {
                                               }),
-                                              s.jsx(
-                                                z,
+                                              (0, J.jsx) (
+                                                G,
                                                 {
-                                                  appearance: 'link',
-                                                  to: te({
-                                                    path: Vt,
-                                                    language: e
+                                                  appearance: `link`,
+                                                  to: W({
+                                                    path: `/premium`,
+                                                    language: t
                                                   }),
-                                                  children: 'Upgrade to premium'
+                                                  children: `Upgrade to premium`
                                                 }
                                               ),
-                                              ' ',
-                                              'and enjoy watching videos offline anytime!'
+                                              ` `,
+                                              `and enjoy watching videos offline anytime!`
                                             ]
                                           }
                                         )
                                       ]
                                     }
                                   ),
-                                  n &&
-                                  !ge &&
-                                  s.jsxs(
-                                    'div',
+                                  i &&
+                                  !be &&
+                                  (0, J.jsxs) (
+                                    `div`,
                                     {
-                                      className: 'ds-video-section__offline',
+                                      className: `ds-video-section__offline`,
                                       children: [
-                                        s.jsx(
-                                          'p',
+                                        (0, J.jsx) (
+                                          `p`,
                                           {
-                                            className: 'ds-video-section__offline-title',
-                                            children: 'Offline mode'
+                                            className: `ds-video-section__offline-title`,
+                                            children: `Offline mode`
                                           }
                                         ),
-                                        s.jsx(
-                                          'p',
+                                        (0, J.jsx) (
+                                          `p`,
                                           {
-                                            className: 'ds-video-section__offline-label',
-                                            children: 'You can watch this video offline by installing the app.'
+                                            className: `ds-video-section__offline-label`,
+                                            children: `You can watch this video offline by installing the app.`
                                           }
                                         )
                                       ]
                                     }
                                   ),
-                                  !n &&
-                                  s.jsxs(
-                                    s.Fragment,
+                                  !i &&
+                                  (0, J.jsxs) (
+                                    J.Fragment,
                                     {
                                       children: [
-                                        s.jsxs(
-                                          'div',
+                                        (0, J.jsxs) (
+                                          `div`,
                                           {
-                                            className: 'ds-video-section__default',
+                                            className: `ds-video-section__default`,
                                             children: [
-                                              He &&
-                                              s.jsx(
-                                                'img',
+                                              Fe &&
+                                              (0, J.jsx) (
+                                                `img`,
                                                 {
-                                                  className: 'ds-video-section__default-image',
-                                                  src: He,
-                                                  alt: 'thumbnail',
-                                                  'data-testid': 'video-thumbnail'
+                                                  className: `ds-video-section__default-image`,
+                                                  src: Fe,
+                                                  alt: `thumbnail`,
+                                                  "data-testid": `video-thumbnail`
                                                 }
                                               ),
-                                              !t &&
-                                              s.jsx(Wt, {
+                                              !n &&
+                                              (0, J.jsx) (ce, {
                                               })
                                             ]
                                           }
                                         ),
-                                        m &&
-                                        s.jsxs(
-                                          s.Fragment,
+                                        y &&
+                                        (0, J.jsxs) (
+                                          J.Fragment,
                                           {
                                             children: [
-                                              b === ee.YOUTUBE &&
-                                              s.jsx(Ia, {
-                                                ref: h,
-                                                video: t,
-                                                onState: A
+                                              g === N.YOUTUBE &&
+                                              (0, J.jsx) ($, {
+                                                ref: ge,
+                                                video: n,
+                                                onState: fe
                                               }),
-                                              (b === ee.BUNNY || b === ee.CLOUDFLARE) &&
-                                              s.jsx('div', {
-                                                className: 'ds-persistent-player__slot',
-                                                ref: pe
+                                              (g === N.BUNNY || g === N.CLOUDFLARE) &&
+                                              (0, J.jsx) (`div`, {
+                                                className: `ds-persistent-player__slot`,
+                                                ref: _e
                                               })
                                             ]
                                           }
                                         ),
-                                        j &&
-                                        s.jsx(
-                                          Tt,
+                                        w &&
+                                        (0, J.jsx) (
+                                          It,
                                           {
-                                            testId: 'premium-message',
-                                            image: '/assets/images/icons/premium.svg',
-                                            title: 'You\'re trying to watch a premium video.',
-                                            subtitle: _e?.verified ? 'Subscribe to watch this and more premium videos.' : void 0,
+                                            testId: `premium-message`,
+                                            image: `/assets/images/icons/premium.svg`,
+                                            title: `You're trying to watch a premium video.`,
+                                            subtitle: L?.verified ? `Subscribe to watch this and more premium videos.` : void 0,
                                             action: {
-                                              label: _e?.verified ? 'Unlock now' : 'Log in',
+                                              label: L?.verified ? `Unlock now` : `Log in`,
                                               onClick: () => {
-                                                if (F(!0), Y(!1), _e?.verified) {
-                                                  ae(te({
-                                                    path: Vt,
-                                                    language: e
-                                                  }));
-                                                  return
-                                                }
-                                                w(!0),
-                                                X({
-                                                  type: 'SIGN_IN',
-                                                  payload: {
-                                                    isClosable: !1,
-                                                    message: 'Log in to watch this private video.'
-                                                  }
-                                                })
+                                                k(!0),
+                                                M(!1),
+                                                L?.verified ? ve(W({
+                                                  path: `/premium`,
+                                                  language: t
+                                                })) : (
+                                                  ie(!0),
+                                                  xe({
+                                                    type: `SIGN_IN`,
+                                                    payload: {
+                                                      isClosable: !1,
+                                                      message: `Log in to watch this private video.`
+                                                    }
+                                                  })
+                                                )
                                               }
                                             }
                                           }
                                         ),
-                                        S &&
-                                        t &&
-                                        s.jsx(
-                                          Tt,
+                                        b &&
+                                        n &&
+                                        (0, J.jsx) (
+                                          It,
                                           {
-                                            testId: 'account-message',
-                                            image: '/assets/images/logos/light.png',
-                                            title: 'Create a free account to watch',
+                                            testId: `account-message`,
+                                            image: `/assets/images/logos/light.png`,
+                                            title: `Create a free account to watch`,
                                             action: {
-                                              label: 'Sign up',
-                                              onClick: () => X({
-                                                type: 'SIGN_UP',
+                                              label: `Sign up`,
+                                              onClick: () => xe({
+                                                type: `SIGN_UP`,
                                                 payload: {
-                                                  message: 'Create a free account to watch.'
+                                                  message: `Create a free account to watch.`
                                                 }
                                               })
                                             },
                                             footer: {
-                                              text: 'Already have an account?',
+                                              text: `Already have an account?`,
                                               action: {
-                                                label: 'Log in',
-                                                onClick: () => X({
-                                                  type: 'SIGN_IN'
+                                                label: `Log in`,
+                                                onClick: () => xe({
+                                                  type: `SIGN_IN`
                                                 })
                                               }
                                             }
                                           }
                                         ),
-                                        I &&
-                                        s.jsx(
-                                          Tt,
+                                        T &&
+                                        (0, J.jsx) (
+                                          It,
                                           {
-                                            image: '/assets/images/icons/premium.svg',
-                                            title: 'You\'re trying to watch a video in the background.',
-                                            subtitle: 'Subscribe to enable background play on mobile.',
+                                            image: `/assets/images/icons/premium.svg`,
+                                            title: `You're trying to watch a video in the background.`,
+                                            subtitle: `Subscribe to enable background play on mobile.`,
                                             action: {
-                                              label: 'Continue watching video',
+                                              label: `Continue watching video`,
                                               onClick: () => {
-                                                F(!0),
-                                                B(!1)
+                                                k(!0),
+                                                re(!1)
                                               }
                                             }
                                           }
                                         ),
-                                        s.jsx(
-                                          Po,
+                                        (0, J.jsx) (
+                                          Ht,
                                           {
-                                            show: P &&
-                                            !j &&
-                                            !I &&
-                                            !he.isConnected,
-                                            showPlayNext: E,
-                                            videoA: d,
-                                            videoB: p,
-                                            prompt: v,
+                                            show: S &&
+                                            !w &&
+                                            !T &&
+                                            !me.isConnected,
+                                            showPlayNext: x,
+                                            videoA: a,
+                                            videoB: s,
+                                            prompt: c,
                                             autoplaySeconds: l,
-                                            autoplayCancelled: r,
-                                            onClose: () => R(!1),
+                                            autoplayCancelled: u,
+                                            onClose: () => A(!1),
                                             onPlay: () => {
-                                              M(),
-                                              R(!1)
+                                              pe(),
+                                              A(!1)
                                             },
                                             onNextVideo: () => {
-                                              N(),
-                                              R(!1)
+                                              O(),
+                                              A(!1)
                                             },
-                                            cancelPlayNext: U
+                                            cancelPlayNext: te
                                           }
                                         )
                                       ]
@@ -434,87 +452,80 @@ cn = (i) => {
                             )
                           }
                         ),
-                        (!a || !t) &&
-                        !n &&
-                        !g &&
-                        s.jsx('div', {
-                          className: 'ds-page__spinner',
-                          children: s.jsx(Wt, {
-                          })
+                        (!r || !n) &&
+                        !i &&
+                        !D &&
+                        (0, J.jsx) (_, {
                         }),
-                        a &&
-                        t &&
-                        s.jsxs(
-                          'div',
+                        r &&
+                        n &&
+                        (0, J.jsxs) (
+                          `div`,
                           {
                             className: `ds-video-section__information
                     
-                            ${ k ||
-                            g ? 'ds-video-section__information--hidden' : '' }
+                            ${ C ||
+                            D ? `ds-video-section__information--hidden` : `` }
                   
                             `,
                             children: [
-                              sa(t, je.data, Ie.data, be, O, W, () => {
-                                Re()
-                              }),
-                              un(t.description),
-                              s.jsxs(
-                                'div',
+                              On(n, Se.data, Te.data, Oe, ae, P, () => void Le()),
+                              kn(n.description),
+                              (0, J.jsxs) (
+                                `div`,
                                 {
-                                  className: 'ds-video-section__badges',
-                                  'data-testid': 'video-badges',
+                                  className: `ds-video-section__badges`,
+                                  "data-testid": `video-badges`,
                                   children: [
-                                    aa(J, t.level, e),
-                                    reactExports.createElement(VideoDifficultyBadge, { difficultyScore: t.difficultyScore }),
-                                    ia(t.private),
-                                    oa(J, t.guides, qe.data?.guidesDictionary, e),
-                                    na(J, t.guides, e),
-                                    ra(J, t.tags, e)
+                                    An(I, n.level, t),
+                                    reactExports.createElement(VideoDifficultyBadge, { difficultyScore: n.difficultyScore }),
+                                    jn(n.private),
+                                    Mn(I, n.guides, we.data?.guidesDictionary, t),
+                                    Nn(I, n.guides, t),
+                                    Pn(I, n.tags, t)
                                   ]
                                 }
                               ),
-                              da(t.publishedAt),
-                              fn(gt, t._id, e),
-                              la({
-                                isOnline: me,
-                                videoId: t._id,
-                                language: e
+                              Fn(n.publishedAt),
+                              In(Me, n._id, t),
+                              Ln({
+                                isOnline: ye,
+                                videoId: n._id,
+                                language: t
                               })
                             ]
                           }
                         ),
-                        n &&
-                        s.jsxs(
-                          'div',
+                        i &&
+                        (0, J.jsxs) (
+                          `div`,
                           {
                             className: `ds-video-section__information
                     
-                            ${ g ? 'ds-video-section__information--toggle' : '' }
+                            ${ D ? `ds-video-section__information--toggle` : `` }
                   
                             `,
                             children: [
-                              sa(n, je.data, Ie.data, be, O, W, () => {
-                                Re()
-                              }),
-                              s.jsxs(
-                                'div',
+                              On(i, Se.data, Te.data, Oe, ae, P, () => void Le()),
+                              (0, J.jsxs) (
+                                `div`,
                                 {
-                                  className: 'ds-video-section__badges',
+                                  className: `ds-video-section__badges`,
                                   children: [
-                                    aa(J, n.level, e),
-                                    ia(n.private),
-                                    oa(J, n.guides, qe.data?.guidesDictionary, e),
-                                    na(J, n.guides, e),
-                                    ra(J, n.tags, e)
+                                    An(I, i.level, t),
+                                    jn(i.private),
+                                    Mn(I, i.guides, we.data?.guidesDictionary, t),
+                                    Nn(I, i.guides, t),
+                                    Pn(I, i.tags, t)
                                   ]
                                 }
                               ),
-                              da(n.publishedAt),
-                              t &&
-                              la({
-                                isOnline: me,
-                                videoId: t._id,
-                                language: e
+                              Fn(i.publishedAt),
+                              n &&
+                              Ln({
+                                isOnline: ye,
+                                videoId: n._id,
+                                language: t
                               })
                             ]
                           }
@@ -524,57 +535,69 @@ cn = (i) => {
                   )
                 }
               ),
-              !g &&
-              s.jsx(
-                Yt,
+              !D &&
+              (0, J.jsx) (
+                bt,
                 {
-                  className: 'ds-video-section__card-comments',
-                  'data-testid': 'video-comments-card',
-                  children: s.jsxs(
-                    Bt,
+                  className: `ds-video-section__card-comments`,
+                  "data-testid": `video-comments-card`,
+                  children: (0, J.jsxs) (
+                    se,
                     {
                       className: `
                 ds-video-section__card-comments-content
                 
-                      ${ k ? 'ds-video-section__card-comments-content--show' : '' }
+                      ${ C ? `ds-video-section__card-comments-content--show` : `` }
               
                       `,
                       children: [
-                        s.jsxs(
-                          'div',
+                        (0, J.jsxs) (
+                          `div`,
                           {
-                            className: 'ds-video-section__card-comments-header',
-                            onClick: () => {
-                              Q(!k && me),
-                              re(void 0)
-                            },
-                            'data-testid': 'video-comments-button',
+                            className: `ds-video-section__card-comments-header`,
                             children: [
-                              s.jsxs(
-                                'div',
+                              (0, J.jsxs) (
+                                `div`,
                                 {
-                                  className: 'ds-video-section__card-comments-header-left',
+                                  className: `ds-video-section__card-comments-header-left`,
                                   children: [
-                                    s.jsx(
-                                      se,
+                                    (0, J.jsx) (
+                                      K,
                                       {
-                                        className: 'ds-video-section__card-comments-header-icon',
-                                        icon: 'line-comments'
+                                        className: `ds-video-section__card-comments-header-icon`,
+                                        icon: `line-comments`
                                       }
                                     ),
-                                    s.jsxs(
-                                      'div',
+                                    (0, J.jsxs) (
+                                      `div`,
                                       {
-                                        className: 'ds-video-section__card-comments-header-title',
+                                        className: `ds-video-section__card-comments-header-title`,
                                         children: [
-                                          k &&
-                                          Ae ? s.jsx('span', {
-                                            children: Ae
-                                          }) : s.jsx('span', {
-                                            children: 'View comments'
-                                          }),
-                                          !me &&
-                                          s.jsx(li, {
+                                          (0, J.jsx) (
+                                            `h2`,
+                                            {
+                                              className: `ds-video-section__card-comments-header-heading`,
+                                              children: (0, J.jsx) (
+                                                `button`,
+                                                {
+                                                  type: `button`,
+                                                  className: `ds-video-section__card-comments-header-toggle`,
+                                                  "aria-expanded": C,
+                                                  "aria-disabled": !ye &&
+                                                  !C,
+                                                  onClick: () => {
+                                                    (ye || C) &&
+                                                    (j(!C), Ae(void 0))
+                                                  },
+                                                  "data-testid": `video-comments-button`,
+                                                  children: C &&
+                                                  ke ? ke : `View comments`
+                                                }
+                                              )
+                                            }
+                                          ),
+                                          !ye &&
+                                          (0, J.jsx) (_t, {
                                           })
                                         ]
                                       }
@@ -582,29 +605,31 @@ cn = (i) => {
                                   ]
                                 }
                               ),
-                              s.jsxs(
-                                'div',
+                              (0, J.jsxs) (
+                                `div`,
                                 {
-                                  className: 'ds-video-section__card-comments-header-right',
+                                  className: `ds-video-section__card-comments-header-right`,
                                   children: [
-                                    (k || me) &&
-                                    s.jsx(
-                                      se,
+                                    (C || ye) &&
+                                    (0, J.jsx) (
+                                      K,
                                       {
-                                        className: 'ds-video-section__card-comments-header-toggle-icon ds-video-section__card-comments-header-toggle-icon--up',
-                                        icon: 'thick-arrow-up'
+                                        className: `ds-video-section__card-comments-header-toggle-icon ds-video-section__card-comments-header-toggle-icon--up`,
+                                        icon: `thick-arrow-up`,
+                                        "aria-hidden": `true`
                                       }
                                     ),
-                                    s.jsx(
-                                      se,
+                                    (0, J.jsx) (
+                                      K,
                                       {
                                         className: `
                         ds-video-section__card-comments-header-toggle-icon ds-video-section__card-comments-header-toggle-icon--down
                         
-                                        ${ k ? 'ds-video-section__card-comments-header-toggle-icon--toggle' : '' }
+                                        ${ C ? `ds-video-section__card-comments-header-toggle-icon--toggle` : `` }
                       
                                         `,
-                                        icon: 'thick-arrow-down'
+                                        icon: `thick-arrow-down`,
+                                        "aria-hidden": `true`
                                       }
                                     )
                                   ]
@@ -613,20 +638,20 @@ cn = (i) => {
                             ]
                           }
                         ),
-                        t &&
-                        k &&
-                        s.jsx(
-                          'div',
+                        n &&
+                        C &&
+                        (0, J.jsx) (
+                          `div`,
                           {
-                            className: 'ds-video-section__card-comments-collapsable',
-                            'data-testid': 'video-comments-content',
-                            children: s.jsx(
-                              ci,
+                            className: `ds-video-section__card-comments-collapsable`,
+                            "data-testid": `video-comments-content`,
+                            children: (0, J.jsx) (
+                              Nt,
                               {
-                                identifier: t._id,
-                                videoLanguage: t.language,
-                                onCommentsCountChange: x => {
-                                  re(x)
+                                identifier: n._id,
+                                videoLanguage: n.language,
+                                onCommentsCountChange: e => {
+                                  Ae(e)
                                 }
                               }
                             )
@@ -640,15 +665,16 @@ cn = (i) => {
             ]
           }
         ),
-        s.jsx(
-          ui,
-          {
-            show: Te,
-            videoUrl: de,
-            videoTitle: t?.title,
-            closeCallback: () => we(!1)
-          }
-        )
+        (0, J.jsx) (qe, {
+          show: je,
+          videoUrl: Ie,
+          closeCallback: () => B(!1)
+        }),
+        (0, J.jsx) (Ft, {
+          open: Ne,
+          videoId: n?._id,
+          videoLanguage: n?.language
+        })
       ]
     }
   )
