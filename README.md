@@ -7,6 +7,10 @@ The Dreaming Spanish web application has difficulty ratings gathered from user
 feedback. The ratings are not surfaced in the user interface unless the user
 sorts by difficulty or selects a difficulty range on the Watch page.
 
+## Installation
+
+Firefox Addons site: [Dreaming UI enhancement](https://addons.mozilla.org/en-US/firefox/addon/dreaming-ui-enhancement/)
+
 ## How it works
 
 The backend already sends the difficulty ratings to the user interface and they
@@ -32,7 +36,7 @@ replacing the original ones.
 
 ## How to fix breakage after the site is updated
 
-[ ] adjust filename of index and watchpage js files in background.js
-[ ] adjust index filename at top of replacements/VideoSection.js
-[ ] fix aliases in replacements/aliases.js
-[ ] update edited functions and components
+- adjust filename of index and watchpage js files in background.js
+- adjust index filename at top of replacements/VideoSection.js
+- fix aliases in replacements/aliases.js
+- update edited functions and components
