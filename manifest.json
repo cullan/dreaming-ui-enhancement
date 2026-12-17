@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Dreaming UI Enhancement",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Enhance the UI for Dreaming with visible difficulty ratings and series watch progress",
   "developer": {
     "name": "Cullan Springstead",
@@ -32,7 +32,8 @@
         "content_scripts/watch.js",
         "content_scripts/series.js",
         "content_scripts/series_detail.js",
-        "content_scripts/library.js"
+        "content_scripts/library.js",
+        "content_scripts/settings.js"
       ],
       "css": ["content_scripts/custom.css"]
     }

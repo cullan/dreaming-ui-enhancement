@@ -1,11 +1,12 @@
 async function updatePage() {
-  disableObserver();
   const { language, page } = globalThis.lib.currentPage();
 
   // the extension will need an update if a language is added to the dreaming.com site.
-  if (!globalThis.lib.supportedLanguage(language)) {
+  if (language && !globalThis.lib.supportedLanguage(language)) {
     return;
   }
+
+  disableObserver();
 
   if (page == "browse") {
     await globalThis.browse.update(language);
@@ -28,6 +29,11 @@ async function updatePage() {
   else if (page === "library") {
     await globalThis.library.update(language);
   }
+
+  else if (page === "settings") {
+    await globalThis.settings.update();
+  }
+
   enableObserver();
 }
 
@@ -39,5 +45,6 @@ function enableObserver() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
+globalThis.lib.setCollapseSidebar(globalThis.lib.settings.get("collapse_sidebar"));
 const observer = new MutationObserver(updatePage);
 enableObserver();
