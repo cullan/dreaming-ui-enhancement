@@ -6,4 +6,4 @@
 VERSION=$(git describe --tags --abbrev=0)
 
 zip -r -FS ../dreaming-ui-enhancement-"$VERSION".zip \
-    -x "*.git*" -x "scripts/*" -x "screenshots/*" -- *
+    -x "*.git*" -x "scripts/*" -x "screenshots/*" -x "flake.*" -- *
