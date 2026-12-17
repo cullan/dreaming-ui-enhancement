@@ -34,6 +34,8 @@ async function updatePage() {
     await globalThis.settings.update();
   }
 
+  globalThis.lib.setCollapseSidebar(globalThis.lib.settings.get("collapse_sidebar"));
+
   enableObserver();
 }
 
@@ -45,6 +47,5 @@ function enableObserver() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
-globalThis.lib.setCollapseSidebar(globalThis.lib.settings.get("collapse_sidebar"));
 const observer = new MutationObserver(updatePage);
 enableObserver();
