@@ -11,15 +11,6 @@ sorts by difficulty or selects a difficulty range on the Watch page.
 
 Firefox Addons site: [Dreaming UI enhancement](https://addons.mozilla.org/en-US/firefox/addon/dreaming-ui-enhancement/)
 
-## How it works
-
-The backend already sends the difficulty ratings to the user interface and they
-are passed in an argument to all of the components that should display them. It
-is a matter of adding a couple of lines of code to each component to make them
-visible. To accomplish this, the extension intercepts the javascript source code
-as it is loaded and rewrites it to append the modified functions to the end,
-replacing the original ones.
-
 ## Screenshots
 
 [watch page](screenshots/watch-page.jpg)
@@ -33,10 +24,3 @@ replacing the original ones.
 [library page](screenshots/library.jpg)
 
 [series level page](screenshots/series-level-page.jpg)
-
-## How to fix breakage after the site is updated
-
-- adjust filename of index and watchpage js files in background.js
-- adjust index filename at top of replacements/VideoSection.js
-- fix aliases in replacements/aliases.js
-- update edited functions and components
